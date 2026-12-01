@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dino Run — Endless Desert Runner</title>
+  <meta name="description" content="Play Dino Run — a crisp, retro pixel-art endless desert runner right in your browser with day-to-night cycles, pterodactyls, retro sound effects, and high score tracking." />
+  <meta name="theme-color" content="#f4efe6" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2325221e'/%3E%3Cpath d='M7 3h5v4H9v2h2v1H9v3H7v-1H5v1H4v-3H3V8h1v1h2V7h1V3z' fill='%23faf6ed'/%3E%3Crect x='9' y='4' width='1' height='1' fill='%23c85a32'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <h1 class="brand-title">
+          <span class="brand-mark" aria-hidden="true"></span>
+          Dino Run
+        </h1>
+        <p class="brand-subtitle">Leap cacti, duck pterodactyls, outrun the desert.</p>
+      </div>
+
+      <div class="hud-group">
+        <div class="scoreboard" aria-live="polite">
+          <div class="score-block">
+            <span class="score-label">HI</span>
+            <span id="high-score" class="score-value is-muted">00000</span>
+          </div>
+          <div class="score-block">
+            <span class="score-label">SCORE</span>
+            <span id="current-score" class="score-value">00000</span>
+          </div>
+        </div>
+
+        <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (P)">
+          <svg id="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1" />
+            <rect x="14" y="4" width="4" height="16" rx="1" />
+          </svg>
+          <svg id="icon-play" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <polygon points="6,4 20,12 6,20" />
+          </svg>
+        </button>
+
+        <button id="btn-mute" class="icon-btn" type="button" aria-label="Mute sound" title="Toggle sound (M)">
+          <svg id="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true" hidden>
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" />
+            <line x1="23" y1="9" x2="17" y2="15" />
+            <line x1="17" y1="9" x2="23" y2="15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="stage-card" aria-label="Dino Run game stage">
+      <canvas id="game-canvas" width="900" height="340" aria-label="Dino Run playable canvas"></canvas>
+
+      <div id="start-prompt" class="start-prompt">
+        Press Space / Up or Tap to Run
+      </div>
+
+      <div id="pause-overlay" class="stage-overlay has-scrim" role="dialog" aria-label="Game paused">
+        <span class="overlay-kicker">Paused</span>
+        <h2 class="overlay-heading">Catch Your Breath</h2>
+        <button id="btn-resume" class="primary-btn" type="button">Resume Run</button>
+      </div>
+
+      <div id="gameover-overlay" class="stage-overlay has-scrim" role="dialog" aria-label="Game over">
+        <span id="gameover-kicker" class="overlay-kicker">Game Over</span>
+        <h2 class="overlay-heading">Extinction Event</h2>
+        <div class="overlay-stats">
+          <span>Score <strong id="final-score">00000</strong></span>
+          <span>Best <strong id="final-best">00000</strong></span>
+        </div>
+        <button id="btn-restart" class="primary-btn" type="button">
+          Play Again
+        </button>
+      </div>
+    </section>
+
+    <div class="touch-controls" aria-label="Touch controls">
+      <button id="btn-touch-duck" class="touch-btn" type="button">
+        ↓ Duck / Fast Drop
+      </button>
+      <button id="btn-touch-jump" class="touch-btn" type="button">
+        ↑ Jump
+      </button>
+    </div>
+
+    <footer class="controls-bar">
+      <div class="key-hints" aria-label="Keyboard controls">
+        <span class="key-hint"><kbd>Space</kbd> / <kbd>↑</kbd> Jump</span>
+        <span class="key-hint"><kbd>↓</kbd> Duck &amp; Fast-Fall</span>
+        <span class="key-hint"><kbd>P</kbd> Pause</span>
+        <span class="key-hint"><kbd>M</kbd> Sound</span>
+      </div>
+      <div id="speed-readout" class="speed-readout">SPEED 1.0x</div>
+    </footer>
+  </main>
+
+  <script src="game.js"></script>
+</body>
+</html>
